@@ -103,10 +103,6 @@ Linux 64bit - [Linux64_gui_ps3_syscon_uart_script](/Linux/Linux64_gui_ps3_syscon
 
 Windows 64bit - [Windows64_gui_ps3_syscon_uart_script.exe](/Windows/Windows64_gui_ps3_syscon_uart_script.exe)
 
-## Virtualbox environment
-
-Pre setup Debian VM - [VirtualboxVM details](/VirtualboxVM/README.md) - Guide, Download links (md5sum)
-
 ## Troubleshooting
 
 - **`Permission denied` opening the port (Linux)** — your user is not in
