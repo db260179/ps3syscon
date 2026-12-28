@@ -88,7 +88,7 @@ Prefer not to install anything on the host? Run the GUI in a container
 with serial-port and X11 access:
 
 ```
-docker compose -f docker/docker-compose.yml up --build
+docker/run.sh
 ```
 
 See [docker/README.md](/docker/README.md) for serial-port mapping,

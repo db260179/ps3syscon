@@ -6,14 +6,22 @@ Docker.
 
 ## Build and run
 
-From the repo root:
+Easiest — `run.sh` finds your session's X cookie file automatically
+(Wayland/X11) and starts the container:
+
+```
+docker/run.sh
+```
+
+Equivalent manual form, from the repo root:
 
 ```
 docker compose -f docker/docker-compose.yml up --build
 ```
 
 The tkinter window opens on your host desktop. Close it to stop the
-container.
+container. `run.sh` passes extra arguments through (`docker/run.sh
+--no-build`) and honours a pre-set `XAUTH` to skip detection.
 
 ## Serial port
 
@@ -22,7 +30,7 @@ Find your adapter's device on the host and override:
 
 ```
 ls /dev/ttyUSB* /dev/ttyACM*
-SERIAL_PORT=/dev/ttyACM0 docker compose -f docker/docker-compose.yml up
+SERIAL_PORT=/dev/ttyACM0 docker/run.sh
 ```
 
 The container is added to the host's `dialout` group (default gid 18,
@@ -30,7 +38,7 @@ Debian/Ubuntu). On other distros check the gid and override:
 
 ```
 getent group dialout          # e.g. dialout:x:985:
-DIALOUT_GID=985 docker compose -f docker/docker-compose.yml up
+DIALOUT_GID=985 docker/run.sh
 ```
 
 If you get `Permission denied` on the port, the group mapping is wrong;
@@ -52,7 +60,7 @@ The cookie file's location depends on your session:
 | X11 | `~/.Xauthority` (the default — nothing to do) |
 | Wayland (GNOME, the Fedora default) | `$XDG_RUNTIME_DIR/.mutter-Xwaylandauth.*` |
 
-On a Wayland session, find the file and point the compose file at it:
+`run.sh` detects this automatically. To do it by hand:
 
 ```
 ls $XDG_RUNTIME_DIR/.mutter-Xwaylandauth.*
