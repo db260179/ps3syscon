@@ -10,8 +10,15 @@ Graphical front-ends for the PS3 syscon UART script, organised by version.
 
 ## v3 (current)
 
-`v3/ps3_syscon_gui.py` — single-file tkinter GUI, no third-party
-dependencies beyond `pyserial`.
+`v3/ps3_syscon_gui.py` — single-file tkinter GUI. Needs `pyserial` and
+`pycryptodomex` (tkinter is part of the standard Python install):
+
+```
+pip install pyserial pycryptodomex
+```
+
+Full command reference: [v3/README.md](v3/README.md) · Version history:
+[CHANGELOG.md](CHANGELOG.md)
 
 Features:
 
@@ -28,6 +35,5 @@ Features:
 Run:
 
 ```
-pip install pyserial
 python3 v3/ps3_syscon_gui.py
 ```
