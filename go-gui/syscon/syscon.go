@@ -90,8 +90,8 @@ func IsRisky(cmd string) bool {
 	return false
 }
 
-// Port is the serial connection the protocol runs over. *serial.Serial
-// from github.com/intrange/serial satisfies it; tests use fakes.
+// Port is the serial connection the protocol runs over. The adapter in
+// serial.go (go.bug.st/serial) satisfies it; tests use fakes.
 // Reads must be non-blocking-ish: a Read with no data available should
 // return quickly (e.g. after a ~100 ms read timeout).
 type Port interface {

@@ -6,3 +6,4 @@ python-gui/build
 python-gui/dist
 __pycache__/
 *.pyc
+go-gui/ps3syscon-gui
