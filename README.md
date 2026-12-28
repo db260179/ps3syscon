@@ -94,15 +94,6 @@ docker compose -f docker/docker-compose.yml up --build
 See [docker/README.md](/docker/README.md) for serial-port mapping,
 `dialout` group setup and X11 troubleshooting.
 
-## Without installing Python
-
-Prebuilt binaries of the **deprecated v1 GUI** (kept for convenience; the
-current v3 GUI requires Python — see above):
-
-Linux 64bit - [Linux64_gui_ps3_syscon_uart_script](/Linux/Linux64_gui_ps3_syscon_uart_script)
-
-Windows 64bit - [Windows64_gui_ps3_syscon_uart_script.exe](/Windows/Windows64_gui_ps3_syscon_uart_script.exe)
-
 ## Troubleshooting
 
 - **`Permission denied` opening the port (Linux)** — your user is not in
