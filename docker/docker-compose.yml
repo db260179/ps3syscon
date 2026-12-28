@@ -13,9 +13,14 @@ services:
     environment:
       # Host X11 display (check with: echo $DISPLAY)
       DISPLAY: ${DISPLAY:-:0}
+      # Where the X cookie file is mounted inside the container
+      XAUTHORITY: /tmp/.docker.xauth
     volumes:
       # X11 socket so the tkinter window appears on the host desktop
       - /tmp/.X11-unix:/tmp/.X11-unix
+      # Your X cookie file, so the X server accepts the container's client.
+      # Override with XAUTH=... if it lives elsewhere (Wayland — see README).
+      - ${XAUTH:-${HOME}/.Xauthority}:/tmp/.docker.xauth:ro
       # Serial port — set SERIAL_PORT to match your adapter
       # (ls /dev/ttyUSB* /dev/ttyACM* on the host)
       - ${SERIAL_PORT:-/dev/ttyUSB0}:${SERIAL_PORT:-/dev/ttyUSB0}

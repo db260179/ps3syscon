@@ -40,22 +40,33 @@ has the port open — close it first.
 ## X11
 
 The container draws into the host X server via `/tmp/.X11-unix` and
-`DISPLAY` (auto-detected, default `:0`). This works on Linux desktop
-sessions. If the window does not appear:
+`DISPLAY` (auto-detected, default `:0`). It also mounts your X cookie
+file so the X server accepts it — this is what fixes the
+**`Authorization required, but no authorization protocol specified`**
+error.
 
-- check `echo $DISPLAY` on the host and pass it explicitly,
-- **`Authorization required, but no authorization protocol
-  specified`** — the X server refuses the container's client. Quick fix
-  on the host: `xhost +local:` (allows local clients; remove with
-  `xhost -local:`). Cleaner fix: run the container as your user with
-  the host's X authority:
-  ```
-  docker run --rm -it -u $(id -u):$(id -g) \
-      -e DISPLAY=$DISPLAY \
-      -v /tmp/.X11-unix:/tmp/.X11-unix \
-      -v $HOME/.Xauthority:/root/.Xauthority:ro \
-      ps3syscon-gui
-  ```
+The cookie file's location depends on your session:
+
+| Session | Cookie file |
+|---------|-------------|
+| X11 | `~/.Xauthority` (the default — nothing to do) |
+| Wayland (GNOME, the Fedora default) | `$XDG_RUNTIME_DIR/.mutter-Xwaylandauth.*` |
+
+On a Wayland session, find the file and point the compose file at it:
+
+```
+ls $XDG_RUNTIME_DIR/.mutter-Xwaylandauth.*
+XAUTH=$XDG_RUNTIME_DIR/.mutter-Xwaylandauth.AZC703 \
+    docker compose -f docker/docker-compose.yml up --build
+```
+
+Notes:
+
+- if the file you point `XAUTH` at does not exist, Docker silently
+  creates an empty **directory** at that path — delete it and re-check
+  the path,
+- fallback if you cannot locate the cookie file: `xhost +local:` on the
+  host (allows any local client; remove with `xhost -local:`),
 - on Wayland-only sessions X11 apps still work via the XWayland socket.
 
 Windows/macOS: Docker Desktop has no X11 socket to share — run the GUI
