@@ -1,0 +1,31 @@
+# Run the v3 GUI in a container with host serial-port and X11 access.
+#
+#   docker compose -f docker/docker-compose.yml up --build
+#
+# Override the serial port without editing this file:
+#   SERIAL_PORT=/dev/ttyACM0 docker compose -f docker/docker-compose.yml up
+services:
+  ps3syscon-gui:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ps3syscon-gui
+    environment:
+      # Host X11 display (check with: echo $DISPLAY)
+      DISPLAY: ${DISPLAY:-:0}
+    volumes:
+      # X11 socket so the tkinter window appears on the host desktop
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      # Serial port — set SERIAL_PORT to match your adapter
+      # (ls /dev/ttyUSB* /dev/ttyACM* on the host)
+      - ${SERIAL_PORT:-/dev/ttyUSB0}:${SERIAL_PORT:-/dev/ttyUSB0}
+      # Persist GUI settings (port, mode) between runs
+      - ps3syscon-config:/root/.config/ps3syscon
+    # The serial device is usually owned by the dialout group.
+    # Check the gid on the host: getent group dialout
+    # (Debian/Ubuntu: 18, Fedora: 985)
+    group_add:
+      - ${DIALOUT_GID:-18}
+
+volumes:
+  ps3syscon-config:

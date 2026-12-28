@@ -45,6 +45,15 @@ sudo apt-get install python3-tk python3-pip
 pip3 install pyserial pycryptodomex
 ```
 
+Fedora (system Python is externally managed, so use a venv):
+
+```
+sudo dnf install python3 python3-tkinter python3-pip
+python3 -m venv ~/.venvs/ps3syscon
+~/.venvs/ps3syscon/bin/pip install pyserial pycryptodomex
+~/.venvs/ps3syscon/bin/python python-gui/v3/ps3_syscon_gui.py
+```
+
 Windows: tkinter ships with the standard Python installer from
 <https://www.python.org/> — leave the "tcl/tk and IDLE" option checked
 (default) when installing Python, then:
@@ -72,6 +81,18 @@ python3 python-gui/v3/ps3_syscon_gui.py
 
 Pick a serial port (Refresh to rescan), choose the mode, then Connect.
 Commands can be sent from the input box or the tabbed buttons on the right.
+
+## Docker
+
+Prefer not to install anything on the host? Run the GUI in a container
+with serial-port and X11 access:
+
+```
+docker compose -f docker/docker-compose.yml up --build
+```
+
+See [docker/README.md](/docker/README.md) for serial-port mapping,
+`dialout` group setup and X11 troubleshooting.
 
 ## Without installing Python
 
