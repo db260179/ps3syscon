@@ -14,51 +14,68 @@ Required Python 2 or Python 3 - [Linux/ps3_syscon_uart_script.py](/Linux/ps3_sys
 
 ## Any OS (python3-tk)
 
-Python GUI versions of the uart script live in [python-gui/](/python-gui/) — current version is [python-gui/v3/ps3_syscon_gui.py](/python-gui/v3/ps3_syscon_gui.py) (v1 and v2 are deprecated)
+The Python GUI version of the uart script lives in [python-gui/](/python-gui/).
+Current version: [python-gui/v3/ps3_syscon_gui.py](/python-gui/v3/ps3_syscon_gui.py)
+(v1 and v2 are deprecated — kept for reference only).
 
-Make sure to have done 'pip install pyserial pycryptodomex' for this script to work!
+### v3 features
+
+- All syscon serial modes: `CXR`, `SW`, `CXRF` (baud is fixed per mode: 57600 / 57600 / 115200)
+- Optional AES auth handshake (Auth button) for SW mode
+- Serial I/O runs on a background thread — the UI never freezes on timeouts
+- Tabbed command groups (Status / Fan / Errlog / Eeprom / Power / Misc)
+- Colour-coded console with a live text filter
+- Command history (Up/Down arrows in the input box)
+- Full 38-command scan with progress, stop-on-first-failure, and a saved report file
+- Confirmation dialog before destructive commands (`w`, `W8`, `eeprominit`, `setduty`, `shutdown`, `clear_err`)
+
+### Requirements
+
+- Python 3.8 or newer (3.10+ recommended)
+- tkinter
+- `pyserial` and `pycryptodomex` Python modules
+
+### Install
 
 Debian/Ubuntu:
 
 ```
-sudo apt-get install python3-tk
-
-This command installs the python3-tk package, which includes tkinter for Python 3.
+sudo apt-get install python3-tk python3-pip
+pip3 install pyserial pycryptodomex
 ```
 
-Windows: 
-
-tkinter is usually included with the standard Python installation. However, if it's not already installed, you can follow these steps to install it:
+Windows: tkinter ships with the standard Python installer from
+<https://www.python.org/> — leave the "tcl/tk and IDLE" option checked
+(default) when installing Python, then:
 
 ```
-Open a web browser and go to the official Python website: https://www.python.org/
-
-Click on the "Downloads" tab and scroll down to find the latest stable version of Python 3 for Windows.
-
-Download the installer appropriate for your Windows version (32-bit or 64-bit).
-
-Run the installer and follow the instructions. Make sure to check the "Add Python to PATH" option during installation.
-
-Once Python is installed, open the Command Prompt (search for "cmd" in the Start menu).
-
-Type python and press Enter to open the Python interpreter. You should see the Python version and prompt (>>>) indicating that Python is successfully installed.
+pip install pyserial pycryptodomex
 ```
+
+Note: `pip install tkinter` does NOT work on Windows — tkinter is part of
+the Python installation, not a pip package. If `import tkinter` fails,
+re-run the Python installer and choose "Modify" with tcl/tk enabled.
+
+macOS:
+
 ```
-Enter the following command to check if tkinter is installed:
-
-python
-Copy code
-import tkinter
-If there are no errors, tkinter is already installed. Otherwise, you will receive an error message indicating that the module is not found.
-
-If tkinter is not installed, you can install it using the following command:
-
-pip install tkinter
-
-This command will install the tkinter package for Python.
+brew install python-tk
+pip3 install pyserial pycryptodomex
 ```
+
+### Run
+
+```
+python3 python-gui/v3/ps3_syscon_gui.py
+```
+
+Pick a serial port (Refresh to rescan), choose the mode, then Connect.
+Commands can be sent from the input box or the tabbed buttons on the right.
 
 ## Without installing Python
+
+Prebuilt binaries of the **deprecated v1 GUI** (kept for convenience; the
+current v3 GUI requires Python — see above):
 
 Linux 64bit - [Linux64_gui_ps3_syscon_uart_script](/Linux/Linux64_gui_ps3_syscon_uart_script)
 
