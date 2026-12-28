@@ -14,7 +14,7 @@ Required Python 2 or Python 3 - [Linux/ps3_syscon_uart_script.py](/Linux/ps3_sys
 
 ## Any OS (python3-tk)
 
-Python GUI version of the uart script [gui_ps3_syscon_uart_script.py](/python-gui/gui_ps3_syscon_uart_script.py)
+Python GUI versions of the uart script live in [python-gui/](/python-gui/) — current version is [python-gui/v3/ps3_syscon_gui.py](/python-gui/v3/ps3_syscon_gui.py) (v1 and v2 are deprecated)
 
 Make sure to have done 'pip install pyserial pycryptodomex' for this script to work!
 

@@ -1,19 +1,33 @@
-# Python-gui
-Python GUI version of the cli 'ps3_syscon_uart_script.py'
+# Python GUI
 
-## Build a compiled EXE for Linux and Windows using Pyinstaller
+Graphical front-ends for the PS3 syscon UART script, organised by version.
 
-NOTE: Make sure to have the 'pyserial and pycryptodomex' python modules installed!
-Also for linux users - package tkinter needs to be installed!
+| Folder | Status |
+|--------|--------|
+| [`v3/`](v3/) | **Current** — use this one |
+| [`v2/`](v2/) | Deprecated, kept for reference |
+| [`v1/`](v1/) | Deprecated, kept for reference |
 
-`pip install pyinstaller`
+## v3 (current)
 
-From the cmd line:
+`v3/ps3_syscon_gui.py` — single-file tkinter GUI, no third-party
+dependencies beyond `pyserial`.
 
-### Linux
+Features:
 
-`pyinstaller --noconfirm --onefile --console --clean --add-data "gui_diag_serial.py:." --hidden-import "Cryptodome.Cipher.AES"  "gui_ps3_syscon_uart_script.py"`
+- All four syscon serial modes: `CXR`, `SW`, `CXRF`, `SW (no auth)`
+- Serial I/O on a worker thread — the UI never blocks on timeouts
+- Tabbed command groups (Status / Fan / Errlog / Eeprom / Power / Misc)
+- Colour-coded console with live text filter
+- Command history (Up/Down arrows in the input box)
+- Full 38-command scan with progress, stop-on-first-failure, and a
+  saved report file
+- Confirmation dialog for destructive commands
+  (`w`, `W8`, `eeprominit`, `setduty`, `shutdown`, `clear_err`)
 
-### Windows
+Run:
 
-`pyinstaller --noconfirm --onefile --console --clean --add-data "gui_diag_serial.py;." --hidden-import "Cryptodome.Cipher.AES"  "gui_ps3_syscon_uart_script.py"`
+```
+pip install pyserial
+python3 v3/ps3_syscon_gui.py
+```
