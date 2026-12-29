@@ -8,10 +8,13 @@ import (
 
 // Settings are persisted between runs, like the Python GUI.
 type Settings struct {
-	Port     string `json:"port"`
-	Mode     string `json:"mode"`
-	Filter   string `json:"filter"`
-	Geometry string `json:"geometry"`
+	Port      string  `json:"port"`
+	Mode      string  `json:"mode"`
+	Filter    string  `json:"filter"`
+	Geometry  string  `json:"geometry"`
+	TopSplit  float64 `json:"top_split"`
+	MainSplit float64 `json:"main_split"`
+	HSplit    float64 `json:"h_split"`
 }
 
 func configDir() string {

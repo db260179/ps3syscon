@@ -57,6 +57,9 @@ type App struct {
 	intScroll  *container.Scroll
 	stateLabel *widget.Label
 	hintLabel  *widget.Label
+	topSplit   *container.Split
+	mainSplit  *container.Split
+	hSplit     *container.Split
 }
 
 func newApp(win fyne.Window) *App {
@@ -148,6 +151,7 @@ func (a *App) buildUI() {
 	//   main area <->  status bar  : vertical split
 	split := container.NewHSplit(console, panel)
 	split.SetOffset(0.55)
+	a.hSplit = split
 
 	a.stateLabel = widget.NewLabel("○ Disconnected")
 	a.hintLabel = widget.NewLabel("")
@@ -155,8 +159,22 @@ func (a *App) buildUI() {
 
 	mainSplit := container.NewVSplit(split, status)
 	mainSplit.SetOffset(0.95)
+	a.mainSplit = mainSplit
 	full := container.NewVSplit(top, mainSplit)
 	full.SetOffset(0.13)
+	a.topSplit = full
+
+	// Restore the divider positions saved on the last run. A stored value of
+	// 0 means "never saved" (e.g. an old gui.json), so the defaults stand.
+	if a.settings.HSplit > 0 {
+		split.SetOffset(a.settings.HSplit)
+	}
+	if a.settings.MainSplit > 0 {
+		mainSplit.SetOffset(a.settings.MainSplit)
+	}
+	if a.settings.TopSplit > 0 {
+		full.SetOffset(a.settings.TopSplit)
+	}
 
 	a.win.Canvas().SetContent(full)
 }
@@ -818,6 +836,16 @@ func (a *App) saveSettings() {
 	}
 	a.settings.Mode = a.modeSelect.Selected
 	a.settings.Filter = a.filter.Text
+	// Remember where the user dragged the dividers so they stick between runs.
+	if a.topSplit != nil {
+		a.settings.TopSplit = a.topSplit.Offset
+	}
+	if a.mainSplit != nil {
+		a.settings.MainSplit = a.mainSplit.Offset
+	}
+	if a.hSplit != nil {
+		a.settings.HSplit = a.hSplit.Offset
+	}
 	if a.win != nil {
 		s := a.win.Canvas().Size()
 		a.settings.Geometry = fmt.Sprintf("%dx%d", int(s.Width), int(s.Height))
