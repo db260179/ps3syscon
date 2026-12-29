@@ -44,20 +44,36 @@ gcc --version
 
 ### System packages (Linux)
 
-Fyne needs the X11/GL development headers.
+Fyne needs a C compiler, OpenGL, and the headers for the **display backend**
+you build for (X11 or Wayland).
 
-**Fedora:**
+**Common (both backends):**
 
 ```sh
-sudo dnf install golang gcc make \
-  libX11-devel libXcursor-devel libXrandr-devel libXinerama-devel \
-  libXi-devel libXxf86vm-devel mesa-libGL-devel mesa-libEGL-devel
+# Fedora
+sudo dnf install golang gcc make mesa-libGL-devel mesa-libEGL-devel
+# Debian / Ubuntu
+sudo apt-get install golang gcc make libgl1-mesa-dev
 ```
 
-**Debian / Ubuntu:**
+**X11 backend** — build with `-tags x11`:
 
 ```sh
-sudo apt-get install golang gcc make libgl1-mesa-dev xorg-dev
+# Fedora
+sudo dnf install libX11-devel libXcursor-devel libXrandr-devel \
+  libXinerama-devel libXi-devel libXxf86vm-devel
+# Debian / Ubuntu
+sudo apt-get install xorg-dev
+```
+
+**Wayland backend** — build with no tag. A missing
+`wayland-client-core.h` means these are not installed:
+
+```sh
+# Fedora
+sudo dnf install wayland-devel libxkbcommon-devel wayland-protocols xkbcommon
+# Debian / Ubuntu
+sudo apt-get install libwayland-dev libxkbcommon-dev
 ```
 
 On **macOS** the X11 headers are not needed; `go build` works out of the box
