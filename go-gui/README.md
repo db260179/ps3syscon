@@ -70,8 +70,8 @@ sudo apt-get install xorg-dev
 `wayland-client-core.h` means these are not installed:
 
 ```sh
-# Fedora
-sudo dnf install wayland-devel libxkbcommon-devel wayland-protocols xkbcommon
+# Fedora (the -devel packages pull in the wayland/libxkbcommon runtime libs)
+sudo dnf install wayland-devel libxkbcommon-devel
 # Debian / Ubuntu
 sudo apt-get install libwayland-dev libxkbcommon-dev
 ```
