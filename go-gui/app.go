@@ -60,6 +60,8 @@ type App struct {
 	topSplit   *container.Split
 	mainSplit  *container.Split
 	hSplit     *container.Split
+	themeBtn    *widget.Button
+	themePref   string // "dark" or "light" — tracks the active theme
 }
 
 func newApp(win fyne.Window) *App {
@@ -68,6 +70,10 @@ func newApp(win fyne.Window) *App {
 		portLabels: map[string]string{},
 		settings:   loadSettings(),
 	}
+	if a.settings.Theme == "" {
+		a.settings.Theme = "dark"
+	}
+	a.themePref = a.settings.Theme
 	a.buildUI()
 	return a
 }
@@ -82,12 +88,15 @@ func (a *App) buildUI() {
 	a.connectBtn = widget.NewButton("Connect", a.toggle)
 	a.authBtn = widget.NewButton("Auth", a.doAuth)
 	a.scanBtn = widget.NewButton("Scan", a.scan)
+	a.themeBtn = widget.NewButton(a.themeButtonText(), a.toggleTheme)
 	// Two rows so nothing clips when the window is narrow.
 	top := container.NewVBox(
 		container.NewHBox(
 			widget.NewLabel("Port"),
 			container.NewBorder(nil, nil, nil, nil, a.portSelect),
 			widget.NewButton("Refresh", a.refresh),
+			layout.NewSpacer(),
+			a.themeBtn,
 		),
 		container.NewHBox(
 			widget.NewLabel("Mode"),
@@ -825,6 +834,32 @@ func (a *App) recall(step int) {
 	if a.histPos < len(a.history) {
 		a.entry.Entry.SetText(a.history[a.histPos])
 	}
+}
+
+// --- theme ---
+
+// themeButtonText returns the label for the theme toggle button, showing
+// the theme that will be applied on the next click.
+func (a *App) themeButtonText() string {
+	if a.themePref == "light" {
+		return "🌙 Light"
+	}
+	return "☀ Dark"
+}
+
+// toggleTheme switches between dark and light themes. SetTheme triggers
+// Fyne's settings-change listener, which re-renders the entire UI live.
+func (a *App) toggleTheme() {
+	if a.themePref == "light" {
+		fyne.CurrentApp().Settings().SetTheme(theme.DarkTheme())
+		a.themePref = "dark"
+	} else {
+		fyne.CurrentApp().Settings().SetTheme(theme.LightTheme())
+		a.themePref = "light"
+	}
+	a.settings.Theme = a.themePref
+	a.themeBtn.SetText(a.themeButtonText())
+	a.settings.save()
 }
 
 // --- settings ---

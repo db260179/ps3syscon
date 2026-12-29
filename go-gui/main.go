@@ -20,7 +20,7 @@ import (
 
 func main() {
 	fyneApp := fyneapp.NewWithID("db260179.ps3syscon")
-	fyneApp.Settings().SetTheme(theme.DarkTheme())
+	applyTheme(fyneApp, loadSettings().Theme)
 
 	a := newApp(fyneApp.NewWindow("PS3 Syscon"))
 	a.win.Resize(parseGeometry(a.settings.Geometry))
@@ -48,4 +48,14 @@ func parseGeometry(s string) fyne.Size {
 		return fyne.NewSize(1120, 660)
 	}
 	return fyne.NewSize(float32(w), float32(h))
+}
+
+// applyTheme sets the app theme from a persisted preference ("dark" or "light").
+// SetTheme triggers Fyne's settings-change listeners, which re-render the UI.
+func applyTheme(a fyne.App, pref string) {
+	if pref == "light" {
+		a.Settings().SetTheme(theme.LightTheme())
+	} else {
+		a.Settings().SetTheme(theme.DarkTheme())
+	}
 }
