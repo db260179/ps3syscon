@@ -140,6 +140,12 @@ func (a *App) buildUI() {
 		a.tabs,
 	)
 
+	// Every border is a draggable divider (Fyne split containers) while the
+	// window itself stays freely resizable: split ratios are proportional, so
+	// all panes scale together when the window is resized.
+	//   top bar  <->  main area   : vertical split
+	//   console  <->  command panel: horizontal split
+	//   main area <->  status bar  : vertical split
 	split := container.NewHSplit(console, panel)
 	split.SetOffset(0.55)
 
@@ -147,7 +153,12 @@ func (a *App) buildUI() {
 	a.hintLabel = widget.NewLabel("")
 	status := container.NewHBox(a.stateLabel, layout.NewSpacer(), a.hintLabel)
 
-	a.win.Canvas().SetContent(container.NewVBox(top, split, status))
+	mainSplit := container.NewVSplit(split, status)
+	mainSplit.SetOffset(0.95)
+	full := container.NewVSplit(top, mainSplit)
+	full.SetOffset(0.13)
+
+	a.win.Canvas().SetContent(full)
 }
 
 // newCommandPanel builds the scrollable command panel: a single commandGrid
