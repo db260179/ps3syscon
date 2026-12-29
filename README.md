@@ -82,6 +82,25 @@ python3 python-gui/v3/ps3_syscon_gui.py
 Pick a serial port (Refresh to rescan), choose the mode, then Connect.
 Commands can be sent from the input box or the tabbed buttons on the right.
 
+## Any OS (Go / Fyne)
+
+A native desktop GUI written in Go with [Fyne](https://fyne.io) — a port of
+the Python Tk GUI with the same protocol and command set, but no Python
+required. It adds a freely resizable window with **user-draggable dividers
+between the panels**, a command panel that reflows to fit the width, and
+serial I/O off the UI thread.
+
+Quick start:
+
+```
+cd go-gui
+go build -tags x11 -o ps3syscon-gui .   # X11; drop the tag on a Wayland desktop
+./ps3syscon-gui
+```
+
+Full requirements (Go + cgo, X11/Wayland system packages), build options,
+usage and troubleshooting: [go-gui/README.md](/go-gui/README.md).
+
 ## Docker
 
 Prefer not to install anything on the host? Run the GUI in a container

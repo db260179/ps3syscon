@@ -26,7 +26,8 @@ The command tables and the protocol are from
   command list in sequence, stops on the first failure, and saves a report.
 - **Confirmation before risky commands** — commands that write, erase or affect
   power/cooling are shown in red and ask before sending.
-- **Settings persist** between runs (port, mode, filter, window size).
+- **Settings persist** between runs (port, mode, filter, window size, and the
+  divider positions between the panels).
 - **Serial I/O runs in goroutines** — the UI never freezes on timeouts.
 
 ---
@@ -179,8 +180,16 @@ reference](../Other-Docs/Syscon-Error-Codes.md) for reading the error log.
 Persisted to `~/.config/ps3syscon/gui.json` (written on exit):
 
 ```json
-{ "port": "/dev/ttyUSB0", "mode": "CXR", "filter": "", "geometry": "1120x660" }
+{
+  "port": "/dev/ttyUSB0", "mode": "CXR", "filter": "",
+  "geometry": "1120x660",
+  "top_split": 0.13, "main_split": 0.95, "h_split": 0.55
+}
 ```
+
+The `*_split` values are the divider positions (0–1); they're restored on
+startup so your layout sticks between runs. An older `gui.json` without them
+loads fine and falls back to the defaults.
 
 ---
 
